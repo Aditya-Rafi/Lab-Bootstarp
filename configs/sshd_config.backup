@@ -1,0 +1,25 @@
+# ==============================================================================
+# CIS Benchmark Aligned SSH Configuration
+# Location Target: /etc/ssh/sshd_config
+# ==============================================================================
+
+Port 22
+Protocol 2
+HostKey /etc/ssh/ssh_host_ed25519_key
+
+# Kebijakan Autentikasi Super Ketat
+PermitRootLogin no
+MaxAuthTries 3
+PubkeyAuthentication yes
+PasswordAuthentication no
+PermitEmptyPasswords no
+
+# Pengaturan Sesi Pasif
+ClientAliveInterval 300
+ClientAliveCountMax 2
+
+# Pembatasan Akses User
+AllowUsers devops-admin
+
+X11Forwarding no
+AllowTcpForwarding no

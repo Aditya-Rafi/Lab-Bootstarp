@@ -1,0 +1,20 @@
+# sshd_config.template
+# Gunakan file ini sebagai referensi konfigurasi SSH yang selaras dengan hardening minimal.
+
+Port 22
+Protocol 2
+PermitRootLogin no
+PasswordAuthentication no
+ChallengeResponseAuthentication no
+UsePAM yes
+PubkeyAuthentication yes
+PermitEmptyPasswords no
+MaxAuthTries 4
+LoginGraceTime 60
+AllowTcpForwarding no
+X11Forwarding no
+ClientAliveInterval 300
+ClientAliveCountMax 2
+LogLevel VERBOSE
+AcceptEnv LANG LC_*
+Subsystem sftp /usr/lib/openssh/sftp-server

@@ -1,0 +1,13 @@
+### UFW BASELINE RULES ARCHITECTURE ###
+Default Policy: Deny (Incoming), Allow (Outgoing), Deny (Routed)
+
+[RULES]
+To                         Action      From
+--                         ------      ----
+22/tcp (SSH)               ALLOW       Anywhere
+80/tcp (HTTP)              ALLOW       Anywhere
+443/tcp (HTTPS)            ALLOW       Anywhere
+
+# Catatan Keamanan Produksi:
+# Port 22 sebaiknya dibatasi ke IP VPN perusahaan atau IP statis eksternal Anda.
+# Contoh perintah: ufw allow from 203.0.113.50 to any port 22 proto tcp
